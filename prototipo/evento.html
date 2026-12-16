@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vôlei 17 dez — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">V</span>
+        <div>
+          <p class="eyebrow">Vôlei da Faculdade</p>
+          <h1>Vôlei · 17 dez</h1>
+        </div>
+      </div>
+      <p class="who">Ledo Machado <span>Organizador</span></p>
+    </header>
+
+    <main class="wrap">
+      <article class="card" id="dados">
+        <p class="eyebrow">Dados do evento</p>
+        <h2>Quinta, 20:00–22:00</h2>
+        <ul class="kv">
+          <li><span>Esporte</span><strong>Vôlei</strong></li>
+          <li><span>Data</span><strong><time datetime="2026-12-17T20:00">17/12/2026</time></strong></li>
+          <li><span>Local</span><strong>Arena do Lago</strong></li>
+          <li><span>Vagas</span><strong id="vagas">12</strong></li>
+          <li><span>Prazo de entrada</span><strong>16/12, 22:00</strong></li>
+          <li><span>Prazo de saída</span><strong>17/12, 12:00</strong></li>
+          <li><span>Prazo de confirmação</span><strong>17/12, 18:00</strong></li>
+          <li><span>Prazo de pagamento</span><strong>17/12, 12:00</strong></li>
+          <li><span>Valor mensalista</span><strong>R$ 25,00</strong></li>
+          <li><span>Valor avulso</span><strong>R$ 35,00</strong></li>
+          <li><span>Forma</span><strong>Pix</strong></li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="editar-evento.html">Editar evento</a>
+          <a class="btn ghost" href="financeiro.html">Financeiro</a>
+        </div>
+      </article>
+
+      <article class="card" id="resumo">
+        <p class="eyebrow">Situação financeira</p>
+        <h2>A receber R$ 85,00</h2>
+        <ul class="kv">
+          <li><span>Recebido</span><strong>R$ 210,00</strong></li>
+          <li><span>Pendente</span><strong>2 mensalidades e 1 avulso</strong></li>
+          <li><span>Aluguel da quadra</span><strong>R$ 180,00 a pagar</strong></li>
+          <li><span>Saldo credor</span><strong>Diego Martins · R$ 25,00</strong></li>
+        </ul>
+        <p class="hint">A mensalidade paga abate o rateio do mensalista neste jogo. O avulso paga R$ 35,00.</p>
+        <div class="actions">
+          <a class="btn" href="financeiro.html">Quem pagou</a>
+        </div>
+      </article>
+
+      <section class="section" id="lista">
+        <div class="section-head">
+          <h2>Lista</h2>
+          <a href="#espera">Espera</a>
+        </div>
+        <div class="filters" aria-label="Filtrar presença">
+          <a href="#lista">Todos</a>
+          <a href="#confirmados">Confirmados</a>
+          <a href="#pendentes">Pendentes</a>
+          <a href="#substituido">Substituído</a>
+        </div>
+        <div class="stack" id="confirmados">
+          <article class="person" id="ledo">
+            <span class="avatar" aria-hidden="true">LM</span>
+            <span>
+              <h3>Ledo Machado</h3>
+              <p>Organizador · mensalista · você</p>
+            </span>
+            <span class="side"><span class="chip">Confirmado</span><span class="chip">Pago</span></span>
+          </article>
+          <article class="person">
+            <span class="avatar court" aria-hidden="true">JS</span>
+            <span>
+              <h3>Joana Silva</h3>
+              <p>Mensalista</p>
+            </span>
+            <span class="side"><span class="chip">Confirmada</span><span class="chip">Pago</span></span>
+          </article>
+          <article class="person">
+            <span class="avatar blue" aria-hidden="true">PA</span>
+            <span>
+              <h3>Pedro Alves</h3>
+              <p>Mensalista</p>
+            </span>
+            <span class="side"><span class="chip">Confirmado</span><span class="chip">Pago</span></span>
+          </article>
+          <article class="person">
+            <span class="avatar sand" aria-hidden="true">AC</span>
+            <span>
+              <h3>Ana Beatriz Costa</h3>
+              <p>Mensalista</p>
+            </span>
+            <span class="side"><span class="chip">Confirmada</span><span class="chip">Pago</span></span>
+          </article>
+          <article class="person">
+            <span class="avatar wine" aria-hidden="true">BL</span>
+            <span>
+              <h3>Beatriz Lima</h3>
+              <p>Mensalista</p>
+            </span>
+            <span class="side"><span class="chip">Confirmada</span><span class="chip">Pago</span></span>
+          </article>
+          <article class="person" id="rafael">
+            <span class="avatar court" aria-hidden="true">RS</span>
+            <span>
+              <h3>Rafael Souza</h3>
+              <p>Mensalista · mensalidade em aberto</p>
+            </span>
+            <span class="side"><span class="chip">Confirmado</span><span class="chip warn">Pendente</span></span>
+          </article>
+          <article class="person">
+            <span class="avatar sand" aria-hidden="true">HD</span>
+            <span>
+              <h3>Helena Duarte</h3>
+              <p>Avulso · entrou na vaga de Diego Martins</p>
+            </span>
+            <span class="side"><span class="chip">Confirmada</span><span class="chip">Pago</span></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="pendentes">
+        <div class="section-head">
+          <h2>Presença ainda pendente</h2>
+        </div>
+        <div class="stack">
+          <article class="person" id="camila">
+            <span class="avatar wine" aria-hidden="true">CR</span>
+            <span>
+              <h3>Camila Rocha</h3>
+              <p>Mensalista · Pix já recebido</p>
+            </span>
+            <span class="side"><span class="chip warn">Pendente</span></span>
+          </article>
+          <article class="person" id="lucas">
+            <span class="avatar sand" aria-hidden="true">LF</span>
+            <span>
+              <h3>Lucas Ferreira</h3>
+              <p>Mensalista · sem confirmação e sem pagamento</p>
+            </span>
+            <span class="side"><span class="chip warn">Pendente</span></span>
+          </article>
+          <article class="person" id="tiago">
+            <span class="avatar blue" aria-hidden="true">TN</span>
+            <span>
+              <h3>Tiago Nunes</h3>
+              <p>Avulso · R$ 35,00 em aberto</p>
+            </span>
+            <span class="side"><span class="chip warn">Pendente</span></span>
+          </article>
+        </div>
+        <p class="note" id="presenca">O jogo ainda não começou. Confirmado, pendente e substituído são a situação de cada participante. No dia, a presença e a ausência entram nesta lista.</p>
+      </section>
+
+      <section class="section" id="vagas-livres">
+        <div class="section-head">
+          <h2>Vagas livres</h2>
+        </div>
+        <p class="empty">2 vagas de 12 ainda estão livres. A lista de espera entra se a lista encher.</p>
+      </section>
+
+      <section class="section" id="espera">
+        <div class="section-head">
+          <h2>Lista de espera</h2>
+        </div>
+        <article class="person">
+          <span class="avatar" aria-hidden="true">ML</span>
+          <span>
+            <h3>Marina Lopes</h3>
+            <p>Posição 1 · ainda sem cobrança</p>
+          </span>
+          <span class="side"><span class="chip wait">Espera</span></span>
+        </article>
+      </section>
+
+      <section class="section" id="substituido">
+        <div class="section-head">
+          <h2>Substituído</h2>
+        </div>
+        <article class="person">
+          <span class="avatar blue" aria-hidden="true">DM</span>
+          <span>
+            <h3>Diego Martins</h3>
+            <p>Mensalista · saiu dentro do prazo · vaga ficou com Helena Duarte</p>
+          </span>
+          <span class="side"><span class="chip credit">Substituído</span><span class="chip credit">Saldo credor R$ 25,00</span></span>
+        </article>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo-evento.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
