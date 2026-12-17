@@ -10,13 +10,13 @@
   <div class="app">
     <header class="top">
       <div class="brand">
-        <span class="mark" aria-hidden="true">V</span>
+        <span class="mark" aria-hidden="true">G</span>
         <div>
-          <p class="eyebrow">Vôlei da Faculdade</p>
+          <p class="eyebrow">Gerenciador de Eventos</p>
           <h1>Vôlei · 17 dez</h1>
         </div>
       </div>
-      <p class="who">Ledo Machado <span>Organizador</span></p>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
     </header>
 
     <main class="wrap">
@@ -36,13 +36,19 @@
           <li><span>Valor avulso</span><strong>R$ 35,00</strong></li>
           <li><span>Forma</span><strong>Pix</strong></li>
         </ul>
-        <div class="actions">
-          <a class="btn" href="editar-evento.html">Editar evento</a>
-          <a class="btn ghost" href="financeiro.html">Financeiro</a>
+        <div class="actions" data-organizer-actions>
+          <a class="btn" href="editar-evento.html" data-organizer-only>Editar evento</a>
+          <a class="btn ghost" href="financeiro.html" data-participant-hide>Financeiro</a>
         </div>
+        <div class="actions participant-event-actions" data-participant-event-actions data-event-id="volei-quinta" hidden>
+          <button class="btn" type="button" data-join-event>Participar do evento</button>
+          <button class="btn" type="button" data-leave-event hidden>Sair do evento</button>
+          <button class="btn ghost" type="button" data-pay-participation hidden>Pagar participação</button>
+        </div>
+        <p class="hint participant-event-status" data-participant-event-status role="status" aria-live="polite" hidden></p>
       </article>
 
-      <article class="card" id="resumo">
+      <article class="card" id="resumo" data-participant-hide>
         <p class="eyebrow">Situação financeira</p>
         <h2>A receber R$ 85,00</h2>
         <ul class="kv">
@@ -73,15 +79,15 @@
             <span class="avatar" aria-hidden="true">LM</span>
             <span>
               <h3>Ledo Machado</h3>
-              <p>Organizador · mensalista · você</p>
+              <p>Organizador · mensalista <span data-organizer-self>· você</span></p>
             </span>
             <span class="side"><span class="chip">Confirmado</span><span class="chip">Pago</span></span>
           </article>
-          <article class="person">
+          <article class="person" data-membership-event="volei-quinta">
             <span class="avatar court" aria-hidden="true">JS</span>
             <span>
-              <h3>Joana Silva</h3>
-              <p>Mensalista</p>
+              <h3 data-participant-name>Joana Silva</h3>
+              <p>Mensalista<span data-participant-self hidden> · você</span></p>
             </span>
             <span class="side"><span class="chip">Confirmada</span><span class="chip">Pago</span></span>
           </article>
@@ -165,7 +171,7 @@
         <div class="section-head">
           <h2>Vagas livres</h2>
         </div>
-        <p class="empty">2 vagas de 12 ainda estão livres. A lista de espera entra se a lista encher.</p>
+        <p class="empty"><span data-detail-spots="volei-quinta" data-base-count="10" data-base-joined="true" data-capacity="12">2 vagas livres</span>. A lista de espera entra se a lista encher.</p>
       </section>
 
       <section class="section" id="espera">
@@ -198,7 +204,7 @@
     </main>
 
     <nav class="tabbar" aria-label="Seções do organizador">
-      <a href="index.html">
+      <a href="painel.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
         Início
       </a>
@@ -206,11 +212,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
         Eventos
       </a>
-      <a href="novo-evento.html">
+      <a href="novo.html">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
         Novo
       </a>
     </nav>
   </div>
+  <script src="js/app.js"></script>
 </body>
 </html>

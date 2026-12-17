@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novo esporte — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1>Novo esporte</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <main class="wrap">
+      <form id="sport-form">
+        <label>Nome
+          <input type="text" name="nome" placeholder="Ex.: Basquete" required>
+        </label>
+        <label>Descrição
+          <textarea name="descricao" placeholder="Descreva a modalidade"></textarea>
+        </label>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:700;font-size:0.92rem;margin-bottom:6px">Fundamentos</legend>
+          <div class="fundamentals" id="fundamentals">
+            <div class="fundamental-row">
+              <input type="text" name="fundamentos" placeholder="Ex.: Passe" required>
+              <button class="remove-fundamental" type="button" aria-label="Remover fundamento">×</button>
+            </div>
+          </div>
+          <button class="btn ghost small" id="add-fundamental" type="button" style="margin-top:8px">Adicionar fundamento</button>
+        </fieldset>
+        <div class="team-limits">
+          <label>Mínimo por time
+            <input type="number" name="minimo" min="1" inputmode="numeric" required>
+          </label>
+          <label>Máximo por time
+            <input type="number" name="maximo" min="1" inputmode="numeric" required>
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Salvar esporte</button>
+          <a class="btn ghost" href="novo.html">Cancelar</a>
+        </div>
+      </form>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const fundamentals = document.querySelector("#fundamentals");
+    const form = document.querySelector("#sport-form");
+
+    document.querySelector("#add-fundamental").addEventListener("click", () => {
+      const row = document.createElement("div");
+      row.className = "fundamental-row";
+      row.innerHTML = '<input type="text" name="fundamentos" placeholder="Novo fundamento" required><button class="remove-fundamental" type="button" aria-label="Remover fundamento">×</button>';
+      fundamentals.append(row);
+    });
+
+    fundamentals.addEventListener("click", (event) => {
+      if (event.target.matches(".remove-fundamental") && fundamentals.children.length > 1) {
+        event.target.closest(".fundamental-row").remove();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const minimo = Number(data.get("minimo"));
+      const maximo = Number(data.get("maximo"));
+      if (maximo < minimo) {
+        alert("O máximo por time deve ser igual ou maior que o mínimo.");
+        form.elements.maximo.focus();
+        return;
+      }
+      const sport = {
+        nome: data.get("nome").trim(),
+        descricao: data.get("descricao").trim(),
+        fundamentos: data.getAll("fundamentos").map((item) => item.trim()).filter(Boolean),
+        minimo,
+        maximo
+      };
+      const stored = JSON.parse(localStorage.getItem("esportes") || "[]");
+      stored.push(sport);
+      localStorage.setItem("esportes", JSON.stringify(stored));
+      window.location.href = "novo-evento.html";
+    });
+  </script>
+</body>
+</html>

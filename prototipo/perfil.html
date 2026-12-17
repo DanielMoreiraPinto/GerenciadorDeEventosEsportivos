@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eu — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1>Meu cadastro</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Joana Silva</span> <span data-user-role>Participante</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>Dados pessoais</h2>
+        <form id="participant-profile-form">
+          <label for="profile-name">Nome
+            <input id="profile-name" name="nome" type="text" autocomplete="name" required>
+          </label>
+          <label for="profile-cpf">CPF
+            <input id="profile-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+          </label>
+          <label for="profile-email">E-mail
+            <input id="profile-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+          </label>
+          <label for="profile-age">Idade
+            <input id="profile-age" name="idade" type="number" min="1" max="120" inputmode="numeric" required>
+          </label>
+          <div class="actions">
+            <button class="btn block" type="submit">Salvar cadastro</button>
+          </div>
+          <p class="form-status" id="profile-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Trocar senha</h2>
+        <p class="hint">A troca de senha precisa ser conectada ao serviço de autenticação para ser efetivada.</p>
+        <form id="participant-password-form">
+          <label for="current-password">Senha atual
+            <input id="current-password" name="senhaAtual" type="password" autocomplete="current-password" required>
+          </label>
+          <label for="new-password">Nova senha
+            <input id="new-password" name="novaSenha" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <label for="confirm-password">Confirmar nova senha
+            <input id="confirm-password" name="confirmarSenha" type="password" autocomplete="new-password" minlength="8" required>
+          </label>
+          <div class="actions">
+            <button class="btn block" type="submit">Atualizar senha</button>
+          </div>
+          <p class="form-status" id="password-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do participante">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
