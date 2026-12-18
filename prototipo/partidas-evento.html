@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partidas — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1 id="matches-title">Partidas do evento</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <nav class="event-tabs" aria-label="Abas do evento">
+      <a id="details-tab" href="evento.html">Detalhes</a>
+      <a id="execution-tab" href="execucao-evento.html">Execução</a>
+      <a id="matches-tab" href="#" aria-current="page">Partidas</a>
+      <a id="photos-tab" href="fotos-evento.html">Fotos</a>
+    </nav>
+
+    <main class="wrap">
+      <p class="hint" style="margin-top:0">Histórico das partidas concluídas neste evento.</p>
+      <div class="match-history" id="match-history" aria-live="polite"></div>
+      <p class="empty" id="match-history-empty" hidden>Nenhuma partida concluída neste evento.</p>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    (() => {
+      const eventId = new URLSearchParams(window.location.search).get("evento") || "volei-quinta";
+      const eventPages = {
+        "volei-quinta": { label: "Vôlei · 17 dez", details: "evento.html", closed: false },
+        "volei-domingo": { label: "Vôlei · 20 dez", details: "evento-domingo.html", closed: false },
+        "volei-10-dez": { label: "Vôlei · 10 dez", details: "evento-encerrado.html?evento=volei-10-dez", closed: true },
+      };
+      const event = eventPages[eventId] || eventPages["volei-quinta"];
+      const query = `?evento=${encodeURIComponent(eventId)}`;
+      document.querySelector("#matches-title").textContent = `${event.label} · Partidas`;
+      document.querySelector("#details-tab").href = event.details;
+      document.querySelector("#execution-tab").href = `execucao-evento.html${query}`;
+      document.querySelector("#matches-tab").href = `partidas-evento.html${query}`;
+      document.querySelector("#photos-tab").href = `fotos-evento.html${query}`;
+      if (event.closed || JSON.parse(localStorage.getItem("eventos-encerrados") || "[]").includes(eventId)) {
+        document.querySelector("#execution-tab").hidden = true;
+        document.querySelector(".event-tabs").dataset.closed = "true";
+      }
+
+      const historyKey = `historico-partidas-${eventId}`;
+      const exampleMatches = [
+        {
+          id: "exemplo-1",
+          durationSeconds: 1480,
+          teamOneName: "Time Azul",
+          teamOnePlayers: ["Ledo Machado", "Pedro Alves", "Ana Beatriz Costa"],
+          teamTwoName: "Time Branco",
+          teamTwoPlayers: ["Joana Silva", "Beatriz Lima", "Rafael Souza"],
+          teamOnePoints: 21,
+          teamOneSets: 2,
+          teamTwoPoints: 17,
+          teamTwoSets: 1,
+          finishedAt: "2026-12-10T20:45:00",
+        },
+        {
+          id: "exemplo-2",
+          durationSeconds: 1925,
+          teamOneName: "Time Verde",
+          teamOnePlayers: ["Camila Rocha", "Lucas Ferreira", "Tiago Nunes"],
+          teamTwoName: "Time Laranja",
+          teamTwoPlayers: ["Helena Duarte", "Diego Martins", "Marina Lopes"],
+          teamOnePoints: 18,
+          teamOneSets: 1,
+          teamTwoPoints: 21,
+          teamTwoSets: 2,
+          finishedAt: "2026-12-10T21:30:00",
+        },
+      ];
+      let matches = JSON.parse(localStorage.getItem(historyKey) || "null");
+      if (matches === null) {
+        matches = eventId === "volei-10-dez" ? exampleMatches : [];
+        localStorage.setItem(historyKey, JSON.stringify(matches));
+      }
+
+      const history = document.querySelector("#match-history");
+      document.querySelector("#match-history-empty").hidden = matches.length > 0;
+      matches.slice().reverse().forEach((match, index) => {
+        const card = document.createElement("article");
+        card.className = "card match-history-card";
+        const heading = document.createElement("h2");
+        heading.textContent = `Partida ${matches.length - index}`;
+        const teams = document.createElement("p");
+        teams.className = "match-history-teams";
+        teams.textContent = `${match.teamOneName} × ${match.teamTwoName}`;
+        const score = document.createElement("p");
+        score.className = "match-history-score";
+        score.textContent = `${match.teamOnePoints} × ${match.teamTwoPoints} pontos · ${match.teamOneSets} × ${match.teamTwoSets} sets`;
+        const duration = document.createElement("p");
+        duration.className = "meta";
+        const minutes = Math.floor(match.durationSeconds / 60).toString().padStart(2, "0");
+        const seconds = (match.durationSeconds % 60).toString().padStart(2, "0");
+        duration.textContent = `Duração: ${minutes}:${seconds}`;
+        const players = document.createElement("p");
+        players.className = "hint";
+        players.textContent = `${match.teamOneName}: ${match.teamOnePlayers.join(", ") || "Sem jogadores registrados"} · ${match.teamTwoName}: ${match.teamTwoPlayers.join(", ") || "Sem jogadores registrados"}`;
+        card.append(heading, teams, score, duration, players);
+        history.append(card);
+      });
+    })();
+  </script>
+</body>
+</html>

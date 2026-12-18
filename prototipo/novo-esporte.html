@@ -47,7 +47,7 @@
         </div>
         <div class="actions">
           <button class="btn" type="submit">Salvar esporte</button>
-          <a class="btn ghost" href="novo.html">Cancelar</a>
+          <a class="btn ghost" id="cancel-sport" href="novo.html">Cancelar</a>
         </div>
       </form>
     </main>
@@ -70,6 +70,12 @@
 
   <script src="js/app.js"></script>
   <script>
+    const cancelSport = document.querySelector("#cancel-sport");
+    const returnPage = new URLSearchParams(window.location.search).get("retorno");
+    if (returnPage === "gerenciar-esportes") {
+      cancelSport.href = "gerenciar-esportes.html";
+    }
+
     const fundamentals = document.querySelector("#fundamentals");
     const form = document.querySelector("#sport-form");
 
@@ -106,7 +112,10 @@
       const stored = JSON.parse(localStorage.getItem("esportes") || "[]");
       stored.push(sport);
       localStorage.setItem("esportes", JSON.stringify(stored));
-      window.location.href = "novo-evento.html";
+      const retorno = new URLSearchParams(window.location.search).get("retorno");
+      window.location.href = retorno === "gerenciar-esportes"
+        ? "gerenciar-esportes.html"
+        : "novo-evento.html";
     });
   </script>
 </body>

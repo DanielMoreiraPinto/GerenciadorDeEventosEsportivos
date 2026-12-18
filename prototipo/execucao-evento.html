@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Execução do evento — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1 id="execution-title">Execução do evento</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <nav class="event-tabs" aria-label="Abas do evento" data-organizer-only>
+      <a id="details-tab" href="evento.html">Detalhes</a>
+      <a id="execution-tab" href="#" aria-current="page">Execução</a>
+      <a id="matches-tab" href="partidas-evento.html">Partidas</a>
+      <a id="photos-tab" href="fotos-evento.html">Fotos</a>
+    </nav>
+
+    <main class="wrap">
+      <section class="card">
+        <p class="eyebrow">Timer da partida</p>
+        <output class="match-timer" id="match-timer" aria-live="off">00:00</output>
+        <div class="actions">
+          <button class="btn" id="timer-toggle" type="button">Iniciar partida</button>
+          <button class="btn ghost" id="timer-reset" type="button">Zerar timer</button>
+          <button class="btn danger" id="finish-match" type="button" disabled>Concluir partida</button>
+        </div>
+        <p class="form-status" id="finish-match-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <p class="eyebrow">Placar</p>
+        <div class="scoreboard">
+          <article class="score-team">
+            <h2>Time 1</h2>
+            <output class="score-points" id="team-one-points" aria-label="Pontos do Time 1">0</output>
+            <p><output id="team-one-sets">0</output> sets</p>
+            <div class="score-controls">
+              <button class="btn small" type="button" data-score="teamOnePoints" data-change="1" aria-label="Adicionar ponto ao Time 1">+ ponto</button>
+              <button class="btn ghost small" type="button" data-score="teamOnePoints" data-change="-1" aria-label="Remover ponto do Time 1">− ponto</button>
+              <button class="btn small" type="button" data-score="teamOneSets" data-change="1" aria-label="Adicionar set ao Time 1">+ set</button>
+              <button class="btn ghost small" type="button" data-score="teamOneSets" data-change="-1" aria-label="Remover set do Time 1">− set</button>
+            </div>
+          </article>
+          <article class="score-team">
+            <h2>Time 2</h2>
+            <output class="score-points" id="team-two-points" aria-label="Pontos do Time 2">0</output>
+            <p><output id="team-two-sets">0</output> sets</p>
+            <div class="score-controls">
+              <button class="btn small" type="button" data-score="teamTwoPoints" data-change="1" aria-label="Adicionar ponto ao Time 2">+ ponto</button>
+              <button class="btn ghost small" type="button" data-score="teamTwoPoints" data-change="-1" aria-label="Remover ponto do Time 2">− ponto</button>
+              <button class="btn small" type="button" data-score="teamTwoSets" data-change="1" aria-label="Adicionar set ao Time 2">+ set</button>
+              <button class="btn ghost small" type="button" data-score="teamTwoSets" data-change="-1" aria-label="Remover set do Time 2">− set</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Montar times</h2>
+        </div>
+        <form class="team-generator" id="team-form">
+          <label for="team-count">Quantidade de times
+            <input id="team-count" name="quantidade" type="number" min="1" value="2" required>
+          </label>
+          <button class="btn" type="submit">Sortear times</button>
+        </form>
+        <p class="hint" id="confirmed-count"></p>
+        <div class="team-results" id="team-results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    (() => {
+    const eventId = new URLSearchParams(window.location.search).get("evento") === "volei-domingo"
+      ? "volei-domingo"
+      : "volei-quinta";
+    const isSundayEvent = eventId === "volei-domingo";
+    const pageForEvent = isSundayEvent ? "evento-domingo.html" : "evento.html";
+    document.querySelector("#execution-title").textContent = isSundayEvent
+      ? "Vôlei · 20 dez · Execução"
+      : "Vôlei · 17 dez · Execução";
+    document.querySelector("#details-tab").href = pageForEvent;
+    document.querySelector("#execution-tab").href = `execucao-evento.html?evento=${eventId}`;
+    document.querySelector("#matches-tab").href = `partidas-evento.html?evento=${eventId}`;
+    document.querySelector("#photos-tab").href = `fotos-evento.html?evento=${eventId}`;
+
+    const participantEventIds = JSON.parse(localStorage.getItem("eventos-participante") || '["volei-quinta"]');
+    const confirmedParticipants = isSundayEvent
+      ? ["Ledo Machado", "Pedro Alves", "Ana Beatriz Costa", "Beatriz Lima", "Camila Rocha", "Diego Martins", "Sofia Teixeira", "André Lima", "Renata Pires"]
+      : ["Ledo Machado", "Joana Silva", "Pedro Alves", "Ana Beatriz Costa", "Beatriz Lima", "Rafael Souza", "Helena Duarte"];
+    if (isSundayEvent && participantEventIds.includes("volei-domingo")) {
+      confirmedParticipants.splice(1, 0, "Joana Silva");
+    }
+
+    const timerDisplay = document.querySelector("#match-timer");
+    const timerToggle = document.querySelector("#timer-toggle");
+    const timerReset = document.querySelector("#timer-reset");
+    const finishMatchButton = document.querySelector("#finish-match");
+    const finishMatchStatus = document.querySelector("#finish-match-status");
+    const timerKey = `timer-partida-${eventId}`;
+    let timerState = JSON.parse(localStorage.getItem(timerKey) || '{"elapsed":0,"startedAt":null}');
+    timerState.hasStarted = Boolean(timerState.hasStarted || timerState.startedAt || timerState.elapsed);
+    let timerInterval;
+
+    function elapsedSeconds() {
+      return timerState.elapsed + (timerState.startedAt ? Math.floor((Date.now() - timerState.startedAt) / 1000) : 0);
+    }
+
+    function renderTimer() {
+      const total = elapsedSeconds();
+      const minutes = Math.floor(total / 60).toString().padStart(2, "0");
+      const seconds = (total % 60).toString().padStart(2, "0");
+      timerDisplay.textContent = `${minutes}:${seconds}`;
+      timerToggle.textContent = timerState.startedAt ? "Pausar partida" : total ? "Continuar partida" : "Iniciar partida";
+      finishMatchButton.disabled = !timerState.hasStarted;
+    }
+
+    function saveTimer() {
+      localStorage.setItem(timerKey, JSON.stringify(timerState));
+      renderTimer();
+    }
+
+    timerToggle.addEventListener("click", () => {
+      if (timerState.startedAt) {
+        timerState.elapsed = elapsedSeconds();
+        timerState.startedAt = null;
+        window.clearInterval(timerInterval);
+      } else {
+        timerState.startedAt = Date.now();
+        timerState.hasStarted = true;
+        timerInterval = window.setInterval(renderTimer, 1000);
+      }
+      saveTimer();
+    });
+
+    timerReset.addEventListener("click", () => {
+      timerState = { elapsed: 0, startedAt: null, hasStarted: false };
+      window.clearInterval(timerInterval);
+      saveTimer();
+    });
+    if (timerState.startedAt) {
+      timerInterval = window.setInterval(renderTimer, 1000);
+    }
+    renderTimer();
+
+    const scoreKey = `placar-partida-${eventId}`;
+    const score = JSON.parse(localStorage.getItem(scoreKey) || '{"teamOnePoints":0,"teamOneSets":0,"teamTwoPoints":0,"teamTwoSets":0}');
+
+    function renderScore() {
+      document.querySelector("#team-one-points").textContent = score.teamOnePoints;
+      document.querySelector("#team-one-sets").textContent = score.teamOneSets;
+      document.querySelector("#team-two-points").textContent = score.teamTwoPoints;
+      document.querySelector("#team-two-sets").textContent = score.teamTwoSets;
+    }
+
+    document.querySelectorAll("[data-score]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.score;
+        score[key] = Math.max(0, score[key] + Number(button.dataset.change));
+        localStorage.setItem(scoreKey, JSON.stringify(score));
+        renderScore();
+      });
+    });
+    renderScore();
+
+    finishMatchButton.addEventListener("click", () => {
+      if (!timerState.hasStarted) {
+        return;
+      }
+
+      const durationSeconds = elapsedSeconds();
+      timerState.elapsed = durationSeconds;
+      timerState.startedAt = null;
+      window.clearInterval(timerInterval);
+
+      const generatedTeams = Array.from(document.querySelectorAll("#team-results .team-card"));
+      const readTeam = (index) => {
+        const team = generatedTeams[index];
+        return {
+          name: team ? team.querySelector("h3").textContent : `Time ${index + 1}`,
+          players: team ? Array.from(team.querySelectorAll("li"), (player) => player.textContent) : [],
+        };
+      };
+      const teamOne = readTeam(0);
+      const teamTwo = readTeam(1);
+      const match = {
+        id: `partida-${Date.now().toString(36)}`,
+        finishedAt: new Date().toISOString(),
+        durationSeconds,
+        teamOneName: teamOne.name,
+        teamOnePlayers: teamOne.players,
+        teamTwoName: teamTwo.name,
+        teamTwoPlayers: teamTwo.players,
+        teamOnePoints: score.teamOnePoints,
+        teamOneSets: score.teamOneSets,
+        teamTwoPoints: score.teamTwoPoints,
+        teamTwoSets: score.teamTwoSets,
+      };
+      const historyKey = `historico-partidas-${eventId}`;
+      const matchHistory = JSON.parse(localStorage.getItem(historyKey) || "[]");
+      matchHistory.push(match);
+      localStorage.setItem(historyKey, JSON.stringify(matchHistory));
+
+      timerState = { elapsed: 0, startedAt: null, hasStarted: false };
+      Object.keys(score).forEach((key) => { score[key] = 0; });
+      localStorage.setItem(scoreKey, JSON.stringify(score));
+      saveTimer();
+      renderScore();
+      finishMatchStatus.textContent = "Partida concluída e salva no histórico.";
+    });
+
+    document.querySelector("#confirmed-count").textContent =
+      `${confirmedParticipants.length} participantes confirmados neste evento.`;
+    const teamForm = document.querySelector("#team-form");
+    const teamCountInput = document.querySelector("#team-count");
+    teamCountInput.addEventListener("input", () => teamCountInput.setCustomValidity(""));
+    teamForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const teamCount = Number(teamCountInput.value);
+      if (!Number.isInteger(teamCount) || teamCount < 1 || teamCount > confirmedParticipants.length) {
+        teamCountInput.setCustomValidity(`Informe de 1 a ${confirmedParticipants.length} times.`);
+        teamCountInput.reportValidity();
+        return;
+      }
+      teamCountInput.setCustomValidity("");
+
+      const shuffled = [...confirmedParticipants];
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const swapIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+      }
+
+      const teams = Array.from({ length: teamCount }, () => []);
+      shuffled.forEach((participant, index) => teams[index % teamCount].push(participant));
+      const results = document.querySelector("#team-results");
+      results.replaceChildren();
+      teams.forEach((team, index) => {
+        const card = document.createElement("article");
+        card.className = "team-card";
+        const title = document.createElement("h3");
+        title.textContent = `Time ${index + 1}`;
+        const list = document.createElement("ul");
+        team.forEach((name) => {
+          const item = document.createElement("li");
+          item.textContent = name;
+          list.append(item);
+        });
+        card.append(title, list);
+        results.append(card);
+      });
+    });
+    })();
+  </script>
+</body>
+</html>

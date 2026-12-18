@@ -50,18 +50,12 @@
         <label>Valor avulso
           <span class="money"><span>R$</span><input type="text" name="avulso" inputmode="decimal" placeholder="35,00"></span>
         </label>
-        <fieldset style="border:0;padding:0;margin:0">
-          <legend class="hint" style="font-weight:700;color:inherit;padding:0">Forma de pagamento</legend>
-          <div class="choices">
-            <label><input type="radio" name="forma" value="pix" checked> Pix</label>
-            <label><input type="radio" name="forma" value="cartao"> Cartão</label>
-          </div>
-        </fieldset>
-        <p class="hint">O mensalista paga o valor da mensalidade e o rateio do jogo é abatido. O avulso paga o valor deste evento.</p>
+        <p class="hint">O mensalista paga o valor da mensalidade e o valor do jogo é abatido. O avulso paga o valor deste evento.</p>
         <div class="actions">
           <button class="btn" type="submit">Salvar evento</button>
           <a class="btn ghost" href="eventos.html">Cancelar</a>
         </div>
+        <p class="form-status" id="event-form-status" role="status" aria-live="polite"></p>
       </form>
     </main>
 
@@ -93,7 +87,33 @@
 
     document.querySelector("#event-form").addEventListener("submit", (event) => {
       event.preventDefault();
-      window.location.href = "eventos.html";
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const status = document.querySelector("#event-form-status");
+      const savedEvent = {
+        id: `evento-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+        esporte: formData.get("esporte"),
+        data: formData.get("data"),
+        horario: formData.get("horario"),
+        local: formData.get("local").trim(),
+        vagas: formData.get("vagas"),
+        prazo: formData.get("prazo"),
+        mensalista: formData.get("mensalista").trim(),
+        avulso: formData.get("avulso").trim(),
+      };
+
+      try {
+        const events = JSON.parse(localStorage.getItem("eventos-criados") || "[]");
+        if (!Array.isArray(events)) {
+          throw new Error("Os eventos salvos neste navegador estão em um formato inválido.");
+        }
+        events.push(savedEvent);
+        localStorage.setItem("eventos-criados", JSON.stringify(events));
+        window.location.href = "eventos.html";
+      } catch (error) {
+        console.error("Não foi possível salvar o evento.", error);
+        status.textContent = "Não foi possível salvar o evento neste navegador. Tente novamente.";
+      }
     });
   </script>
 </body>

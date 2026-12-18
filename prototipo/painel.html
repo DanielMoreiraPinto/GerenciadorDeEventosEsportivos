@@ -29,11 +29,12 @@
           <p class="eyebrow">Próximo evento</p>
           <h2>Vôlei · quinta</h2>
           <p class="meta"><time datetime="2026-12-17T20:00">20:00–22:00</time> · Quadra coberta, Arena do Lago</p>
-          <p class="meta">2 vagas livres · 3 confirmações pendentes · aluguel R$ 180,00 a pagar</p>
+          <p class="meta">2 vagas livres · 3 confirmações pendentes<span data-organizer-only> · aluguel R$ 180,00 a pagar</span></p>
+          <span class="chip membership-indicator" data-event-participation="volei-quinta" hidden>Você está participando</span>
         </span>
       </a>
 
-      <div class="stats">
+      <div class="stats" data-dashboard-stats>
         <a class="stat" href="evento.html#vagas">
           <span>Vagas</span>
           <strong>2 livres</strong>
@@ -42,7 +43,7 @@
           <span>A confirmar</span>
           <strong>4 pessoas</strong>
         </a>
-        <a class="stat" href="#pagamentos">
+        <a class="stat" href="#pagamentos" data-organizer-only>
           <span>Em aberto</span>
           <strong>R$ 120,00</strong>
         </a>
@@ -89,7 +90,7 @@
         </div>
       </section>
 
-      <section class="section" id="pagamentos">
+      <section class="section" id="pagamentos" data-organizer-only>
         <div class="section-head">
           <h2>Pagamentos em aberto</h2>
           <a href="financeiro.html">Financeiro</a>
@@ -140,14 +141,16 @@
             <span class="mini-date" aria-hidden="true"><span>QUI</span><strong>17</strong></span>
             <span>
               <h3>Vôlei · Arena do Lago</h3>
-              <p>20:00 · 10 de 12 vagas · 3 a confirmar</p>
+              <p>20:00 · <span data-event-enrollment-count="volei-quinta" data-base-count="10" data-base-joined="true">10</span> de 12 vagas · <span data-event-spots="volei-quinta" data-base-count="10" data-base-joined="true" data-capacity="12">2 vagas livres</span> · 3 a confirmar</p>
+              <span class="chip membership-indicator" data-event-participation="volei-quinta" hidden>Você está participando</span>
             </span>
           </a>
           <a class="event-card" href="evento-domingo.html">
             <span class="mini-date" aria-hidden="true"><span>DOM</span><strong>20</strong></span>
             <span>
               <h3>Vôlei · Arena do Lago</h3>
-              <p>09:00 · 11 de 12 vagas · 1 a confirmar</p>
+              <p>09:00 · <span data-event-enrollment-count="volei-domingo" data-base-count="10" data-base-joined="false">10</span> de 12 vagas · <span data-event-spots="volei-domingo" data-base-count="10" data-base-joined="false" data-capacity="12">2 vagas livres</span> · 1 a confirmar</p>
+              <span class="chip membership-indicator" data-event-participation="volei-domingo" hidden>Você está participando</span>
             </span>
           </a>
         </div>

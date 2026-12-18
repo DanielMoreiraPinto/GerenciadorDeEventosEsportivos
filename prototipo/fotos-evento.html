@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotos do evento — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1 id="photos-title">Fotos do evento</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <nav class="event-tabs" aria-label="Abas do evento">
+      <a id="details-tab" href="evento.html">Detalhes</a>
+      <a id="execution-tab" href="execucao-evento.html">Execução</a>
+      <a id="matches-tab" href="partidas-evento.html">Partidas</a>
+      <a id="photos-tab" href="#" aria-current="page">Fotos</a>
+    </nav>
+
+    <main class="wrap">
+      <section class="section" aria-labelledby="photo-gallery-title">
+        <div class="section-head">
+          <h2 id="photo-gallery-title">Momentos do evento</h2>
+        </div>
+        <p class="hint" style="margin:0 0 10px">Prévia ilustrativa de como as fotos poderão aparecer.</p>
+        <div class="photo-gallery">
+          <article class="photo-card">
+            <div class="photo-art photo-art-warm" role="img" aria-label="Ilustração geométrica de uma quadra e uma bola">
+              <span class="photo-shape shape-sun"></span>
+              <span class="photo-shape shape-court"></span>
+              <span class="photo-shape shape-net"></span>
+              <span class="photo-shape shape-ball"></span>
+              <span class="photo-shape shape-player"></span>
+            </div>
+            <p>Aquecimento</p>
+          </article>
+          <article class="photo-card">
+            <div class="photo-art photo-art-green" role="img" aria-label="Ilustração geométrica de jogadores em uma quadra">
+              <span class="photo-shape shape-sun"></span>
+              <span class="photo-shape shape-court"></span>
+              <span class="photo-shape shape-net"></span>
+              <span class="photo-shape shape-ball"></span>
+              <span class="photo-shape shape-player"></span>
+            </div>
+            <p>Jogo em andamento</p>
+          </article>
+          <article class="photo-card">
+            <div class="photo-art photo-art-blue" role="img" aria-label="Ilustração geométrica de uma bola no ar sobre a quadra">
+              <span class="photo-shape shape-sun"></span>
+              <span class="photo-shape shape-court"></span>
+              <span class="photo-shape shape-net"></span>
+              <span class="photo-shape shape-ball"></span>
+              <span class="photo-shape shape-player"></span>
+            </div>
+            <p>Um ponto disputado</p>
+          </article>
+          <article class="photo-card">
+            <div class="photo-art photo-art-purple" role="img" aria-label="Ilustração geométrica comemorativa depois do jogo">
+              <span class="photo-shape shape-sun"></span>
+              <span class="photo-shape shape-court"></span>
+              <span class="photo-shape shape-net"></span>
+              <span class="photo-shape shape-ball"></span>
+              <span class="photo-shape shape-player"></span>
+            </div>
+            <p>Depois da partida</p>
+          </article>
+        </div>
+        <button class="photo-camera-button" type="button" aria-label="Acessar câmera" aria-describedby="camera-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <p class="footnote" id="camera-hint">A câmera ainda não está disponível neste protótipo.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    (() => {
+    const eventId = new URLSearchParams(window.location.search).get("evento") || "volei-quinta";
+    const events = {
+      "volei-quinta": { label: "Vôlei · 17 dez", details: "evento.html" },
+      "volei-domingo": { label: "Vôlei · 20 dez", details: "evento-domingo.html" },
+      "volei-10-dez": { label: "Vôlei · 10 dez", details: "evento-encerrado.html?evento=volei-10-dez" },
+    };
+    const event = events[eventId] || events["volei-quinta"];
+    document.querySelector("#photos-title").textContent = `${event.label} · Fotos`;
+    document.querySelector("#details-tab").href = event.details;
+    document.querySelector("#execution-tab").href = `execucao-evento.html?evento=${eventId}`;
+    document.querySelector("#matches-tab").href = `partidas-evento.html?evento=${eventId}`;
+    document.querySelector("#photos-tab").href = `fotos-evento.html?evento=${eventId}`;
+    if (eventId === "volei-10-dez" || JSON.parse(localStorage.getItem("eventos-encerrados") || '["volei-10-dez"]').includes(eventId)) {
+      document.querySelector("#execution-tab").hidden = true;
+      document.querySelector(".event-tabs").dataset.closed = "true";
+    }
+    })();
+  </script>
+</body>
+</html>

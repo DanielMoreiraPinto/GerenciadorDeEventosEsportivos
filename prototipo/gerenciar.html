@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciar — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1>Gerenciar</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <main class="wrap">
+      <div class="choice-grid">
+        <a class="choice-card" href="gerenciar-esportes.html" data-organizer-only>
+          <span class="choice-icon" aria-hidden="true">S</span>
+          <strong>Esportes cadastrados</strong>
+          <p>Editar modalidades e fundamentos.</p>
+        </a>
+        <a class="choice-card" href="avaliar-participantes.html" data-organizer-only>
+          <span class="choice-icon" aria-hidden="true">A</span>
+          <strong>Avaliar participantes</strong>
+          <p>Registrar fundamentos por participante.</p>
+        </a>
+        <a class="choice-card" href="financeiro-geral.html" data-organizer-only>
+          <span class="choice-icon" aria-hidden="true">$</span>
+          <strong>Gerenciar financeiro</strong>
+          <p>Acompanhar recebimentos, pagamentos e pendências.</p>
+        </a>
+      </div>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciar financeiro — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciador de Eventos</p>
+          <h1>Gerenciar financeiro</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <nav class="management-tabs" role="tablist" aria-label="Seções financeiras">
+      <button id="finance-events-tab" type="button" role="tab" aria-selected="true" aria-controls="finance-events-panel">Eventos em andamento</button>
+      <button id="finance-settings-tab" type="button" role="tab" aria-selected="false" aria-controls="finance-settings-panel" tabindex="-1">Configurações</button>
+    </nav>
+
+    <main class="wrap">
+      <section id="finance-events-panel" role="tabpanel" aria-labelledby="finance-events-tab">
+        <p class="hint" style="margin-top:0">Resumo financeiro de todos os eventos ainda não encerrados.</p>
+        <div class="balance" aria-label="Totais dos eventos em andamento">
+          <div><span>Recebido</span><strong data-finance-total="received">R$ 245,00</strong></div>
+          <div><span>A receber</span><strong data-finance-total="receivable">R$ 120,00</strong></div>
+          <div><span>A pagar</span><strong data-finance-total="payable">R$ 360,00</strong></div>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Vôlei · qui 17 dez · 20:00</h2>
+            <a href="financeiro.html">Detalhes</a>
+          </div>
+          <article class="card finance-event" data-financial-event data-event-id="volei-quinta" data-received="21000" data-receivable="8500" data-payable="18000">
+            <ul class="kv">
+              <li><span>Recebido</span><strong>R$ 210,00</strong></li>
+              <li><span>A receber</span><strong>R$ 85,00</strong></li>
+              <li><span>A pagar · aluguel da quadra</span><strong>R$ 180,00</strong></li>
+            </ul>
+            <p class="hint">Pendências: Lucas Ferreira (R$ 25,00), Rafael Souza (R$ 25,00) e Tiago Nunes (R$ 35,00).</p>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Vôlei · dom 20 dez · 09:00</h2>
+            <a href="evento-domingo.html#financeiro">Detalhes</a>
+          </div>
+          <article class="card finance-event" data-financial-event data-event-id="volei-domingo" data-received="3500" data-receivable="3500" data-payable="18000">
+            <ul class="kv">
+              <li><span>Recebido</span><strong>R$ 35,00</strong></li>
+              <li><span>A receber</span><strong>R$ 35,00</strong></li>
+              <li><span>A pagar · aluguel da quadra</span><strong>R$ 180,00</strong></li>
+            </ul>
+            <p class="hint">Pendência: Igor Mendes (R$ 35,00).</p>
+          </article>
+        </section>
+        <p class="empty" id="no-financial-events" hidden>Nenhum evento em andamento.</p>
+      </section>
+
+      <section id="finance-settings-panel" role="tabpanel" aria-labelledby="finance-settings-tab" hidden>
+        <article class="card">
+          <h2>Conexão com Mercado Pago</h2>
+        </article>
+        <form id="finance-settings-form">
+          <label>Nome completo
+            <input name="nome" type="text" autocomplete="name" required>
+          </label>
+          <label>CPF
+            <input name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+          </label>
+          <label>Data de nascimento
+            <input name="dataNascimento" type="date" autocomplete="bday" required>
+          </label>
+          <label>Chave Pix do Mercado Pago
+            <input name="chavePix" type="text" autocomplete="off" required>
+          </label>
+          <label>Token de acesso
+            <input name="tokenAcesso" type="password" autocomplete="new-password" required>
+          </label>
+          <p class="hint" id="finance-token-hint">O token fica oculto enquanto você digita.</p>
+          <p class="form-status" id="finance-settings-status" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn" type="submit">Salvar configurações</button>
+          </div>
+        </form>
+        <p class="note">Protótipo: os dados são armazenados apenas neste navegador. Em produção, o token deve ser enviado e protegido por um serviço seguro.</p>
+      </section>
+
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

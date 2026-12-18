@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esportes cadastrados — Gerenciador de Eventos Esportivos</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">G</span>
+        <div>
+          <p class="eyebrow">Gerenciar</p>
+          <h1>Esportes cadastrados</h1>
+        </div>
+      </div>
+      <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
+    </header>
+
+    <main class="wrap">
+      <div class="actions" style="margin-top:0">
+        <a class="btn" href="novo-esporte.html?retorno=gerenciar-esportes">Cadastrar esporte</a>
+      </div>
+      <div class="manage-list" id="sports-list"></div>
+      <p class="empty" id="sports-empty" hidden>Nenhum esporte cadastrado.</p>
+      <p class="form-status" id="sports-status" role="status" aria-live="polite"></p>
+    </main>
+
+    <nav class="tabbar" aria-label="Seções do organizador">
+      <a href="painel.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Início
+      </a>
+      <a href="eventos.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Eventos
+      </a>
+      <a href="novo.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+        Novo
+      </a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    const defaultSports = [
+      { nome: "Vôlei", descricao: "Modalidade de quadra com quatro fundamentos básicos.", fundamentos: ["Saque", "Recepção", "Passe", "Ataque"], minimo: 4, maximo: 6 },
+      { nome: "Futsal", descricao: "Futebol em quadra adaptada.", fundamentos: ["Passe", "Condução", "Finalização", "Marcação"], minimo: 5, maximo: 5 },
+      { nome: "Pickleball", descricao: "Esporte de raquete em quadra reduzida.", fundamentos: ["Saque", "Devolução", "Voleio", "Posicionamento"], minimo: 2, maximo: 2 }
+    ];
+    let sports = JSON.parse(localStorage.getItem("esportes") || "null");
+    if (!sports) {
+      sports = defaultSports;
+      localStorage.setItem("esportes", JSON.stringify(sports));
+    }
+
+    const list = document.querySelector("#sports-list");
+    const empty = document.querySelector("#sports-empty");
+    const status = document.querySelector("#sports-status");
+
+    function renderSports() {
+      list.replaceChildren();
+      empty.hidden = sports.length > 0;
+      sports.forEach((sport, index) => {
+        const card = document.createElement("article");
+        card.className = "manage-card";
+        card.innerHTML = `
+          <form class="manage-sport-form">
+            <div class="manage-card-head">
+              <div>
+                <h2>${sport.nome}</h2>
+                <p>${sport.descricao || "Sem descrição"}</p>
+              </div>
+              <button class="btn ghost small remove-sport" type="button">Excluir</button>
+            </div>
+            <label>Nome
+              <input type="text" name="nome" value="${sport.nome}" required>
+            </label>
+            <label>Descrição
+              <textarea name="descricao">${sport.descricao || ""}</textarea>
+            </label>
+            <label>Fundamentos
+              <input type="text" name="fundamentos" value="${(sport.fundamentos || []).join(", ")}" placeholder="Separe por vírgulas">
+            </label>
+            <div class="team-limits">
+              <label>Mínimo por time
+                <input type="number" name="minimo" min="1" value="${sport.minimo}" required>
+              </label>
+              <label>Máximo por time
+                <input type="number" name="maximo" min="1" value="${sport.maximo}" required>
+              </label>
+            </div>
+            <button class="btn" type="submit">Salvar alterações</button>
+          </form>`;
+
+        card.querySelector("form").onsubmit = (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const minimo = Number(form.elements.minimo.value);
+          const maximo = Number(form.elements.maximo.value);
+          if (maximo < minimo) {
+            form.elements.maximo.setCustomValidity("O máximo deve ser igual ou maior que o mínimo.");
+            form.elements.maximo.reportValidity();
+            form.elements.maximo.oninput = () => form.elements.maximo.setCustomValidity("");
+            return;
+          }
+          sports[index] = {
+            nome: form.elements.nome.value.trim(),
+            descricao: form.elements.descricao.value.trim(),
+            fundamentos: form.elements.fundamentos.value.split(",").map((item) => item.trim()).filter(Boolean),
+            minimo,
+            maximo
+          };
+          localStorage.setItem("esportes", JSON.stringify(sports));
+          status.textContent = "Esporte atualizado.";
+          renderSports();
+        };
+        card.querySelector(".remove-sport").onclick = () => {
+          if (!confirm(`Excluir o esporte ${sport.nome}?`)) return;
+          sports.splice(index, 1);
+          localStorage.setItem("esportes", JSON.stringify(sports));
+          status.textContent = "Esporte excluído.";
+          renderSports();
+        };
+        list.append(card);
+      });
+    }
+
+    renderSports();
+  </script>
+</body>
+</html>

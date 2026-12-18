@@ -24,10 +24,10 @@
         <h2>Acesse sua conta</h2>
         <form id="login-form">
           <label for="email">E-mail
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com">
           </label>
           <label for="password">Senha
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha">
           </label>
           <fieldset class="role-field">
             <legend>Entrar como</legend>
@@ -42,6 +42,16 @@
           </fieldset>
           <button class="btn block" type="submit">Entrar</button>
         </form>
+      </section>
+      <section class="login-card registration-card" aria-labelledby="registration-title">
+        <h2 id="registration-title">Criar novo cadastro</h2>
+        <label for="registration-email">E-mail
+          <input id="registration-email" type="email" placeholder="voce@exemplo.com">
+        </label>
+        <div class="actions">
+          <button class="btn" type="button">Criar cadastro</button>
+          <!-- <button class="btn ghost" type="button">Cancelar</button> -->
+        </div>
       </section>
     </main>
   </div>

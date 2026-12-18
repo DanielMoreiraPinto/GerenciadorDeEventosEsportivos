@@ -19,7 +19,14 @@
       <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
     </header>
 
-    <main class="wrap">
+    <nav class="event-tabs" aria-label="Abas do evento" data-organizer-only>
+      <a href="evento.html" aria-current="page">Detalhes</a>
+      <a href="execucao-evento.html?evento=volei-quinta">Execução</a>
+      <a href="partidas-evento.html?evento=volei-quinta">Partidas</a>
+      <a href="fotos-evento.html?evento=volei-quinta">Fotos</a>
+    </nav>
+
+    <main class="wrap" data-event-page-id="volei-quinta">
       <article class="card" id="dados">
         <p class="eyebrow">Dados do evento</p>
         <h2>Quinta, 20:00–22:00</h2>
@@ -36,10 +43,30 @@
           <li><span>Valor avulso</span><strong>R$ 35,00</strong></li>
           <li><span>Forma</span><strong>Pix</strong></li>
         </ul>
+        <section class="recurring-settings" data-event-recurring="volei-quinta" data-organizer-only>
+          <label class="recurring-toggle">
+            <input type="checkbox" data-recurring-toggle>
+            Marcar evento como recorrente
+          </label>
+          <div class="monthly-member-panel" data-monthly-member-panel hidden>
+            <h3>Incluir mensalistas</h3>
+            <p class="hint">Selecione os participantes cadastrados que farão parte da recorrência.</p>
+            <form data-monthly-member-form>
+              <div class="monthly-member-options" data-monthly-member-options></div>
+              <p class="hint" data-monthly-member-empty hidden>Nenhum participante cadastrado no sistema.</p>
+              <div class="actions">
+                <button class="btn" type="submit">Salvar mensalistas</button>
+              </div>
+            </form>
+          </div>
+          <p class="form-status" data-recurring-status role="status" aria-live="polite"></p>
+        </section>
         <div class="actions" data-organizer-actions>
           <a class="btn" href="editar-evento.html" data-organizer-only>Editar evento</a>
           <a class="btn ghost" href="financeiro.html" data-participant-hide>Financeiro</a>
+          <button class="btn danger" type="button" data-close-event="volei-quinta">Encerrar evento</button>
         </div>
+        <p class="form-status" data-close-event-status role="status" aria-live="polite"></p>
         <div class="actions participant-event-actions" data-participant-event-actions data-event-id="volei-quinta" hidden>
           <button class="btn" type="button" data-join-event>Participar do evento</button>
           <button class="btn" type="button" data-leave-event hidden>Sair do evento</button>
@@ -47,6 +74,49 @@
         </div>
         <p class="hint participant-event-status" data-participant-event-status role="status" aria-live="polite" hidden></p>
       </article>
+
+      <section class="section" data-invited-guest-section data-event-id="volei-quinta" hidden>
+        <div class="section-head">
+          <h2>Convidado externo</h2>
+        </div>
+        <article class="person">
+          <span class="avatar blue" aria-hidden="true">CJ</span>
+          <span>
+            <h3>Convidado de <span data-participant-name>Joana Silva</span></h3>
+            <p>Avulso</p>
+          </span>
+          <span class="side">
+            <span class="chip warn">Pagamento a confirmar</span>
+            <button class="btn small" type="button" data-generate-pix>Pagamento</button>
+          </span>
+        </article>
+        <div class="card pix-panel" data-pix-panel hidden>
+          <label>Chave Pix
+            <input type="text" data-pix-key readonly>
+          </label>
+          <div class="actions">
+            <button class="btn ghost small" type="button" data-copy-pix>Copiar chave Pix</button>
+          </div>
+          <p class="hint" data-pix-status role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <section class="card invitation-card" data-invitation-controls data-event-id="volei-quinta" hidden>
+        <h2>Convidar pessoa externa</h2>
+        <p class="hint">Gere um link para convidar alguém como participante avulso.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-generate-invite>Gerar link de convite</button>
+        </div>
+        <div class="invite-result" data-invite-result hidden>
+          <label>Link de convite
+            <input type="url" data-invite-url readonly>
+          </label>
+          <div class="actions">
+            <button class="btn ghost small" type="button" data-copy-invite>Copiar link</button>
+          </div>
+          <p class="hint" data-invite-status role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
 
       <article class="card" id="resumo" data-participant-hide>
         <p class="eyebrow">Situação financeira</p>
@@ -57,7 +127,7 @@
           <li><span>Aluguel da quadra</span><strong>R$ 180,00 a pagar</strong></li>
           <li><span>Saldo credor</span><strong>Diego Martins · R$ 25,00</strong></li>
         </ul>
-        <p class="hint">A mensalidade paga abate o rateio do mensalista neste jogo. O avulso paga R$ 35,00.</p>
+        <p class="hint">A mensalidade paga abate o valor do mensalista neste jogo. O avulso paga R$ 35,00.</p>
         <div class="actions">
           <a class="btn" href="financeiro.html">Quem pagou</a>
         </div>
@@ -164,14 +234,13 @@
             <span class="side"><span class="chip warn">Pendente</span></span>
           </article>
         </div>
-        <p class="note" id="presenca">O jogo ainda não começou. Confirmado, pendente e substituído são a situação de cada participante. No dia, a presença e a ausência entram nesta lista.</p>
       </section>
 
       <section class="section" id="vagas-livres">
         <div class="section-head">
           <h2>Vagas livres</h2>
         </div>
-        <p class="empty"><span data-detail-spots="volei-quinta" data-base-count="10" data-base-joined="true" data-capacity="12">2 vagas livres</span>. A lista de espera entra se a lista encher.</p>
+        <p class="empty"><span data-detail-spots="volei-quinta" data-base-count="10" data-base-joined="true" data-capacity="12">2 vagas livres</span>.</p>
       </section>
 
       <section class="section" id="espera">

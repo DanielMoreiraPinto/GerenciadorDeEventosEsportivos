@@ -19,7 +19,14 @@
       <p class="who"><span data-user-name>Ledo Machado</span> <span data-user-role>Organizador</span><a class="btn ghost small login-return" href="index.html">sair</a></p>
     </header>
 
-    <main class="wrap">
+    <nav class="event-tabs" aria-label="Abas do evento" data-organizer-only>
+      <a href="evento-domingo.html" aria-current="page">Detalhes</a>
+      <a href="execucao-evento.html?evento=volei-domingo">Execução</a>
+      <a href="partidas-evento.html?evento=volei-domingo">Partidas</a>
+      <a href="fotos-evento.html?evento=volei-domingo">Fotos</a>
+    </nav>
+
+    <main class="wrap" data-event-page-id="volei-domingo">
       <article class="card">
         <p class="eyebrow">Dados do evento</p>
         <h2>Domingo, 09:00–11:00</h2>
@@ -27,17 +34,37 @@
           <li><span>Esporte</span><strong>Vôlei</strong></li>
           <li><span>Data</span><strong><time datetime="2026-12-20T09:00">20/12/2026</time></strong></li>
           <li><span>Local</span><strong>Arena do Lago</strong></li>
-          <li><span>Vagas</span><strong><span data-detail-enrollment-count="true" data-event-id="volei-domingo" data-base-count="10" data-base-joined="false">10</span> de 12</strong></li>
+          <li><span>Vagas</span><strong><span data-event-enrollment-count="volei-domingo" data-base-count="10" data-base-joined="false">10</span> de 12</strong></li>
           <li><span>Prazo de confirmação</span><strong>19/12, 21:00</strong></li>
           <li><span>Prazo de pagamento</span><strong>19/12, 18:00</strong></li>
           <li><span>Valor mensalista</span><strong>R$ 25,00</strong></li>
           <li><span>Valor avulso</span><strong>R$ 35,00</strong></li>
           <li><span>Forma</span><strong>Pix</strong></li>
         </ul>
+        <section class="recurring-settings" data-event-recurring="volei-domingo" data-organizer-only>
+          <label class="recurring-toggle">
+            <input type="checkbox" data-recurring-toggle>
+            Marcar evento como recorrente
+          </label>
+          <div class="monthly-member-panel" data-monthly-member-panel hidden>
+            <h3>Incluir mensalistas</h3>
+            <p class="hint">Selecione os participantes cadastrados que farão parte da recorrência.</p>
+            <form data-monthly-member-form>
+              <div class="monthly-member-options" data-monthly-member-options></div>
+              <p class="hint" data-monthly-member-empty hidden>Nenhum participante cadastrado no sistema.</p>
+              <div class="actions">
+                <button class="btn" type="submit">Salvar mensalistas</button>
+              </div>
+            </form>
+          </div>
+          <p class="form-status" data-recurring-status role="status" aria-live="polite"></p>
+        </section>
         <div class="actions" data-organizer-actions>
           <a class="btn" href="editar-domingo.html" data-organizer-only>Editar evento</a>
           <a class="btn ghost" href="#financeiro" data-participant-hide>Financeiro</a>
+          <button class="btn danger" type="button" data-close-event="volei-domingo">Encerrar evento</button>
         </div>
+        <p class="form-status" data-close-event-status role="status" aria-live="polite"></p>
         <div class="actions participant-event-actions" data-participant-event-actions data-event-id="volei-domingo" hidden>
           <button class="btn" type="button" data-join-event>Participar do evento</button>
           <button class="btn" type="button" data-leave-event hidden>Sair do evento</button>
@@ -46,16 +73,33 @@
         <p class="hint participant-event-status" data-participant-event-status role="status" aria-live="polite" hidden></p>
       </article>
 
+      <section class="card invitation-card" data-invitation-controls data-event-id="volei-domingo" hidden>
+        <h2>Convidar pessoa externa</h2>
+        <p class="hint">Gere um link para convidar alguém como participante avulso.</p>
+        <div class="actions">
+          <button class="btn" type="button" data-generate-invite>Gerar link de convite</button>
+        </div>
+        <div class="invite-result" data-invite-result hidden>
+          <label>Link de convite
+            <input type="url" data-invite-url readonly>
+          </label>
+          <div class="actions">
+            <button class="btn ghost small" type="button" data-copy-invite>Copiar link</button>
+          </div>
+          <p class="hint" data-invite-status role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
       <article class="card" id="financeiro" data-participant-hide>
         <p class="eyebrow">Situação financeira</p>
         <h2>A receber R$ 35,00</h2>
         <ul class="kv">
           <li><span>Avulso pago</span><strong>Renata Pires · R$ 35,00</strong></li>
           <li><span>Avulso pendente</span><strong>Igor Mendes · R$ 35,00</strong></li>
-          <li><span>Mensalistas</span><strong>Rateio abatido</strong></li>
+          <li><span>Mensalistas</span><strong>Valor abatido</strong></li>
           <li><span>Aluguel da quadra</span><strong>R$ 180,00 a pagar</strong></li>
         </ul>
-        <p class="hint">A mensalidade em aberto de Lucas e de Rafael está no jogo de quinta, para não cobrar duas vezes.</p>
+        <!-- <p class="hint">A mensalidade em aberto de Lucas e de Rafael está no jogo de quinta, para não cobrar duas vezes.</p> -->
       </article>
 
       <section class="section" id="lista">
